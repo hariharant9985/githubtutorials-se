@@ -1,0 +1,57 @@
+{
+    "1": {
+        "name": "Student1",
+        "subjects": {
+            "Sub1": 98.0,
+            "Sub2": 67.0,
+            "Sub3": 89.0
+        },
+        "total": 254.0,
+        "average": 84.66666666666667,
+        "grade": "A"
+    },
+    "2": {
+        "name": "Student2",
+        "subjects": {
+            "Sub1": 56.0,
+            "Sub2": 99.0,
+            "Sub3": 76.0
+        },
+        "total": 231.0,
+        "average": 77.0,
+        "grade": "B"
+    },
+    "3": {
+        "name": "Student2",
+        "subjects": {
+            "Sub1": 56.0,
+            "Sub2": 67.0,
+            "Sub3": 89.0
+        },
+        "total": 212.0,
+        "average": 70.66666666666667,
+        "grade": "B"
+    },
+    "4": {
+        "name": "Student4",
+        "subjects": {
+            "Sub1": 67.0,
+            "Sub2": 89.0,
+            "Sub3": 23.0
+        },
+        "total": 179.0,
+        "average": 59.666666666666664,
+        "grade": "D"
+    },
+    "105": {
+        "name": "Student5",
+        "subjects": {
+            "Subject1": 78.0,
+            "Subject2": 98.0,
+            "Subject3": 78.0
+        },
+        "total": 254.0,
+        "average": 84.66666666666667,
+        "grade": "A"
+    }
+}

@@ -1,0 +1,54 @@
+{
+  "prompt_metadata": {
+    "framework": "SCALE",
+    "theme": "Culture and Rich Heritage of Tamil Nadu, India",
+    "target_medium": "Cinematic Visual Generation / AI Image & Video Prompt"
+  },
+  "SCALE": {
+    "Subject": {
+      "primary_focus": "An epic cultural tapestry of ancient Tamil Nadu, showcasing traditional folk performers, ancient martial artists, and timeless architectural heritage.",
+      "performing_arts": [
+        "Therukoothu street theater artists wearing towering wooden Kireedam (crowns), vibrant painted faces, billowing silk costumes, and ankle bells",
+        "Rare and traditional Koothu varieties including Kattaikkuttu, Kuravanci, and Oyilattam dancers in rhythmic formation"
+      ],
+      "martial_arts_and_healing": [
+        "Silambam practitioners wielding seasoned bamboo staffs in high-speed, blur-motion defensive and offensive stances",
+        "Varmam masters demonstrating ancient pressure-point healing and combat strikes",
+        "Forgotten indigenous Tamil martial arts including Adimurai (empty-hand combat), Kuttu Varisai, Malyutham (traditional wrestling), and Surul Vaal (flexible whip-sword) warriors"
+      ]
+    },
+    "Composition": {
+      "framing": "Sweeping wide-angle cinematic panoramic shot with multi-layered visual storytelling",
+      "foreground": "Dynamic action close-ups of a Silambam warrior mid-spin and a Varmam practitioner in an earthy mud arena (Kalari/Gotha), kicking up fine red dust",
+      "midground": "An illuminated open-air village square hosting a nocturnal Therukoothu and Kattaikkuttu performance surrounded by rapt villagers and flickering oil lamps",
+      "background": "Towering Chola-era granite temple gopurams and misty ancient archaeological ruins fading into the horizon",
+      "camera_angle": "Low-angle heroic perspective transitioning into a sweeping crane shot, capturing both ground-level grit and architectural grandeur"
+    },
+    "Action": {
+      "movements": [
+        "Whirling bamboo staffs creating kinetic arcs in the air during a Silambam duel",
+        "Expressive Mudras (hand gestures), dramatic facial expressions, and vigorous circular footwork of Therukoothu artists accompanied by live Thavil, Nadaswaram, and Harmonium musicians",
+        "Precise, disciplined sparring in Adimurai and fluid, lethal sweeps of the Surul Vaal whip-sword",
+        "Archaeologists and elders examining ancient Tamil-Brahmi inscriptions carved into weathered terracotta and granite slabs"
+      ]
+    },
+    "Location": {
+      "region": "Tamil Nadu, Southern India",
+      "forgotten_archaeological_sites": [
+        "Keeladi (Sangam-era urban settlement along the Vaigai River with exposed brick structures and ring wells)",
+        "Adichanallur (ancient Iron Age urn-burial site along the Tamiraparani River)",
+        "Kodumanal (historical industrial and gemstone trading hub on the banks of the Noyyal River)",
+        "Poompuhar / Kaveripoompattinam (submerged ancient Chola port city coast)",
+        "Sittanavasal and Kazhugumalai (secluded rock-cut Jain beds and monolithic cave sculptures)"
+      ],
+      "environment_details": "Red laterite soil, ancient banyan trees, terracotta pottery shards, granite pillars, and coastal temple ruins"
+    },
+    "Esthetic": {
+      "lighting": "Chiaroscuro golden-hour twilight transitioning into warm, dramatic illumination from traditional brass Kuthuvilakku (oil lamps) and flickering torches",
+      "color_palette": "Rich, earthy tones of terracotta red, deep ochre, burnt sienna, antique gold, and sandstone contrasted with vibrant vermilion, turmeric yellow, and emerald green costumes",
+      "visual_style": "Hyper-realistic, 8K resolution, cinematic documentary meets epic historical drama, shot on 35mm anamorphic lens",
+      "texture_and_atmosphere": "Tactile details of weathered granite, sweat-glistening skin, swirling dust motes, intricate gold temple jewelry, and theatrical face paint, evoking a timeless, reverent, and powerful mood"
+    }
+  },
+  "consolidated_generation_prompt": "A sweeping, hyper-realistic 8K cinematic panorama capturing the ancient culture and forgotten heritage of Tamil Nadu, India. In the foreground, a Silambam martial artist spins a seasoned bamboo staff in a dramatic low-angle stance, kicking up red laterite dust alongside masters of Varmam pressure-point combat, Adimurai empty-hand fighting, and Surul Vaal whip-sword warriors. In the midground, a vibrant nocturnal Therukoothu and Kattaikkuttu folk theater performance unfolds under flickering brass oil lamps, featuring artists in towering wooden Kireedam crowns, bold theatrical face paint, and swirling silk garments. In the background, forgotten Sangam-era archaeological ruins of Keeladi brick structures, Adichanallur burial urns, and Kazhugumalai rock-cut monoliths rise beneath a dramatic golden-hour twilight sky. Rich earthy terracotta and antique gold tones contrasted with vivid vermilion and emerald silks, shot on 35mm anamorphic lens with volumetric dust, deep shadows, and authentic historical textures."
+}

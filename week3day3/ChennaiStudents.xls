@@ -1,0 +1,54 @@
+﻿studentId,name,email,emailStatus,phone,course,feePaid,city,enrolledDate
+STU1001,Manoj K,,invalid,9876543210,Python,TRUE,Chennai,2025-05-23
+STU1003,Ravi Kumar,,invalid,9123456789,Python,TRUE,Chennai,2025-02-19
+STU1004,Anitha R,anitha@gmail.com,valid,9000011111,Machine Learning,FALSE,Chennai,2025-04-05
+STU1005,Karthik,,invalid,,Python,TRUE,Chennai,2025-02-08
+STU1007,Suresh T,,invalid,7654321098,Python,FALSE,Chennai,2025-01-14
+STU1008,Kavitha,kavitha99@gmail.com,valid,9988776655,Machine Learning,TRUE,Chennai,2025-01-15
+STU1011,Arun P,arunp@gmail.com,valid,7788990011,Python,TRUE,Chennai,2025-06-17
+STU1013,Santhosh V,santhoshv@gmail.com,valid,9900112233,Python,FALSE,Chennai,2025-01-26
+STU1014,Lakshmi,,invalid,8811223344,Data Science,TRUE,Chennai,2025-03-07
+STU1017,Dinesh R,,invalid,8080808080,Data Science,TRUE,Chennai,2025-02-23
+STU1018,Saranya,saranya22@gmail.com,valid,,Python,TRUE,Chennai,2025-02-11
+STU1019,Bala K,,invalid,7070707070,Machine Learning,FALSE,Chennai,2025-06-12
+STU1021,Muthu S,muthus@gmail.com,valid,8282828282,Python,TRUE,Chennai,2025-02-24
+STU1023,Prasanth J,prasanthj@gmail.com,valid,7474747474,Python,TRUE,Chennai,2025-03-05
+STU1024,Divya P,divyap@yahoo.com,valid,8585858585,Machine Learning,TRUE,Chennai,2025-06-10
+STU1025,Senthil K,,invalid,,Python,FALSE,Chennai,2025-05-15
+STU1027,Ramesh M,,invalid,7878787878,Python,TRUE,Chennai,2025-03-01
+STU1031,Arjun C,arjunc@gmail.com,valid,7232323232,Python,FALSE,Chennai,2025-01-15
+STU1032,Swetha L,,invalid,,Data Science,TRUE,Chennai,2025-05-26
+STU1033,Naveen B,naveenb@gmail.com,valid,9343434343,Python,TRUE,Chennai,2025-06-23
+STU1034,Mala S,malas@yahoo.com,valid,8454545454,Machine Learning,FALSE,Chennai,2025-03-21
+STU1037,Venkat R,,invalid,8787878787,Python,FALSE,Chennai,2025-02-12
+STU1038,Indira K,indirak@gmail.com,valid,,Machine Learning,TRUE,Chennai,2025-06-01
+STU1039,Mohan J,mohanj@yahoo.com,valid,9898989898,Python,TRUE,Chennai,2025-01-23
+STU1041,Kishore M,kishorem@gmail.com,valid,8010101010,Machine Learning,TRUE,Chennai,2025-02-21
+STU1043,Balaji T,balajit@gmail.com,valid,7232323232,Data Science,FALSE,Chennai,2025-03-17
+STU1044,Rekha N,rekhan@yahoo.com,valid,,Python,TRUE,Chennai,2025-02-05
+STU1045,Selvam K,,invalid,8343434343,Machine Learning,TRUE,Chennai,2025-02-28
+STU1047,Ganesh P,,invalid,7565656565,Python,TRUE,Chennai,2025-06-27
+STU1049,Suresh B,,invalid,,Python,FALSE,Chennai,2025-04-20
+STU1050,Ammu K,ammuk@gmail.com,valid,9787878787,Machine Learning,TRUE,Chennai,2025-02-13
+STU1052,Anna Schmidt,anna.schmidt@yahoo.com,valid,,Data Science,FALSE,Chennai,2025-06-23
+STU1054,Giulia Bianchi,,invalid,7127978094,Machine Learning,TRUE,Chennai,2025-05-10
+STU1055,Lucas Dubois,,invalid,9585650756,Python,FALSE,Chennai,2025-06-16
+STU1058,Sofia Fernandez,sofia.fernandez@outlook.eu,valid,,Python,TRUE,Chennai,2025-01-24
+STU1060,Aoife Murphy,aoife.murphy@example.eu,valid,,Machine Learning,FALSE,Chennai,2025-05-22
+STU1061,Erik Johansson,erik.johansson@outlook.eu,valid,9699987374,Machine Learning,FALSE,Chennai,2025-06-30
+STU1062,Astrid Lindqvist,astrid.lindqvist@gmail.com,valid,7196814233,Python,TRUE,Chennai,2025-03-01
+STU1064,Emma Bakker,emma.bakker@outlook.eu,valid,,Machine Learning,TRUE,Chennai,2025-06-21
+STU1065,Jakub Nowak,jakub.nowak@outlook.eu,valid,,Machine Learning,FALSE,Chennai,2025-05-17
+STU1070,Elena Georgiou,elena.georgiou@example.eu,valid,,Data Science,TRUE,Chennai,2025-03-05
+STU1072,Tereza Svobodova,,invalid,8715412119,Machine Learning,TRUE,Chennai,2025-05-11
+STU1073,Bence Nagy,bence.nagy@mail.de,valid,,Python,TRUE,Chennai,2025-06-10
+STU1074,Hanna Kovacs,hanna.kovacs@yahoo.com,valid,9922644564,Data Science,FALSE,Chennai,2025-04-09
+STU1082,Mia Becker,mia.becker@gmail.com,valid,,Machine Learning,TRUE,Chennai,2025-01-15
+STU1085,Hugo Martin,hugo.martin@yahoo.com,valid,8138409539,Data Science,TRUE,Chennai,2025-03-21
+STU1087,Daniel Lopez,daniel.lopez@yahoo.com,valid,7965067727,Machine Learning,TRUE,Chennai,2025-05-31
+STU1088,Lucia Martinez,,invalid,9379074819,Python,FALSE,Chennai,2025-01-02
+STU1089,Sean Kelly,sean.kelly@gmail.com,valid,9710566582,Python,TRUE,Chennai,2025-01-09
+STU1090,Niamh Walsh,,invalid,,Machine Learning,FALSE,Chennai,2025-03-13
+STU1091,Oskar Andersson,oskar.andersson@example.eu,valid,,Machine Learning,TRUE,Chennai,2025-05-27
+STU1096,Lena Wisniewska,lena.wisniewska@mail.de,valid,7788075126,Python,FALSE,Chennai,2025-01-20
+STU1097,Tiago Ferreira,tiago.ferreira@mail.de,valid,9363629219,Machine Learning,TRUE,Chennai,2025-01-24

@@ -1,0 +1,48 @@
+﻿studentId,name,email,emailStatus,phone,course,feePaid,city,enrolledDate
+STU1002,Priya S,priya.s@yahoo.com,valid,,Machine Learning,FALSE,Coimbatore,2025-05-06
+STU1006,Deepa M,deepam@gmail.com,valid,8123456789,Data Science,TRUE,Coimbatore,2025-03-09
+STU1009,Rajesh Kk,,invalid,8877665544,Python,TRUE,Coimbatore,2025-05-15
+STU1010,Nithya R,nithyar@yahoo.com,valid,9765432109,Data Science,FALSE,Coimbatore,2025-04-25
+STU1012,Meena D,,invalid,,Machine Learning,TRUE,Coimbatore,2025-02-21
+STU1015,Vijay S,vijays@yahoo.com,valid,9922334455,Machine Learning,TRUE,Coimbatore,2025-04-24
+STU1016,Pooja N,poojan@gmail.com,valid,9090909090,Python,FALSE,Coimbatore,2025-02-16
+STU1020,Revathi M,revathim@yahoo.com,valid,9191919191,Machine Learning,TRUE,Coimbatore,2025-06-12
+STU1022,Geetha,,invalid,9393939393,Data Science,FALSE,Coimbatore,2025-05-08
+STU1026,Janaki R,janakir@gmail.com,valid,9696969696,Data Science,TRUE,Coimbatore,2025-05-02
+STU1028,Usha D,ushad@gmail.com,valid,8989898989,Machine Learning,FALSE,Coimbatore,2025-04-21
+STU1029,Gopal V,,invalid,9010101010,Python,TRUE,Coimbatore,2025-01-12
+STU1030,Thenmozhi,thenmozhi@gmail.com,valid,8121212121,Machine Learning,TRUE,Coimbatore,2025-04-13
+STU1035,Karthi P,,invalid,7565656565,Python,TRUE,Coimbatore,2025-02-14
+STU1036,Suganya T,suganyt@gmail.com,valid,9676767676,Data Science,TRUE,Coimbatore,2025-04-10
+STU1040,Dharani S,,invalid,7909090909,Data Science,FALSE,Coimbatore,2025-04-19
+STU1042,Padma V,,invalid,9121212121,Python,TRUE,Coimbatore,2025-03-22
+STU1046,Chitra R,chitrar@gmail.com,valid,9454545454,Machine Learning,FALSE,Coimbatore,2025-03-15
+STU1048,Latha S,lathas@gmail.com,valid,8676767676,Data Science,TRUE,Coimbatore,2025-04-04
+STU1051,Lukas Mueller,lukas.mueller@example.eu,valid,,Python,FALSE,Coimbatore,2025-03-04
+STU1053,Matteo Rossi,matteo.rossi@example.eu,valid,9342331444,Machine Learning,FALSE,Coimbatore,2025-01-09
+STU1056,Camille Laurent,,invalid,9340505846,Data Science,TRUE,Coimbatore,2025-05-31
+STU1057,Mateo Garcia,mateo.garcia@outlook.eu,valid,7027911967,Data Science,FALSE,Coimbatore,2025-03-29
+STU1059,Liam O'Connor,liam.oconnor@mail.de,valid,,Machine Learning,TRUE,Coimbatore,2025-01-12
+STU1063,Daan De Vries,,invalid,7433797840,Data Science,TRUE,Coimbatore,2025-06-12
+STU1066,Zofia Kowalska,,invalid,8051454923,Data Science,FALSE,Coimbatore,2025-03-11
+STU1067,Joao Silva,joao.silva@example.eu,valid,9955633092,Python,FALSE,Coimbatore,2025-01-15
+STU1068,Ines Santos,ines.santos@yahoo.com,valid,7137869475,Machine Learning,FALSE,Coimbatore,2025-01-17
+STU1069,Nikos Papadopoulos,nikos.papadopoulos@yahoo.com,valid,9436019774,Machine Learning,TRUE,Coimbatore,2025-04-12
+STU1071,Marek Novak,marek.novak@example.eu,valid,9411057787,Python,FALSE,Coimbatore,2025-05-30
+STU1075,Oliver Hansen,oliver.hansen@mail.de,valid,9559321289,Machine Learning,FALSE,Coimbatore,2025-05-22
+STU1076,Freja Nielsen,freja.nielsen@gmail.com,valid,9921794983,Machine Learning,FALSE,Coimbatore,2025-06-14
+STU1077,Mikkel Jensen,,invalid,8461042543,Machine Learning,TRUE,Coimbatore,2025-02-10
+STU1078,Sofie Larsen,sofie.larsen@mail.de,valid,,Python,FALSE,Coimbatore,2025-05-09
+STU1079,Jonas Weber,jonas.weber@yahoo.com,valid,9180476188,Machine Learning,FALSE,Coimbatore,2025-06-13
+STU1080,Laura Fischer,laura.fischer@email.fr,valid,,Python,TRUE,Coimbatore,2025-02-11
+STU1081,Felix Wagner,,invalid,9316615266,Python,FALSE,Coimbatore,2025-05-06
+STU1083,Alessandro Ferrari,alessandro.ferrari@yahoo.com,valid,9436779490,Machine Learning,TRUE,Coimbatore,2025-01-18
+STU1084,Chiara Romano,chiara.romano@email.fr,valid,7540137296,Data Science,FALSE,Coimbatore,2025-05-21
+STU1086,Chloe Bernard,chloe.bernard@mail.de,valid,9884873529,Machine Learning,FALSE,Coimbatore,2025-01-31
+STU1092,Maja Nilsson,maja.nilsson@email.fr,valid,9030106617,Python,FALSE,Coimbatore,2025-02-18
+STU1093,Sem Jansen,sem.jansen@gmail.com,valid,7416314667,Data Science,TRUE,Coimbatore,2025-04-16
+STU1094,Julia Visser,julia.visser@mail.de,valid,7232663462,Machine Learning,TRUE,Coimbatore,2025-03-28
+STU1095,Kacper Zielinski,kacper.zielinski@gmail.com,valid,8067970820,Python,TRUE,Coimbatore,2025-02-05
+STU1098,Beatriz Costa,beatriz.costa@yahoo.com,valid,,Data Science,FALSE,Coimbatore,2025-02-24
+STU1099,Kostas Nikolaou,,invalid,8722454917,Python,TRUE,Coimbatore,2025-01-01
+STU1100,Maria Dimitriou,maria.dimitriou@mail.de,valid,,Machine Learning,TRUE,Coimbatore,2025-06-28

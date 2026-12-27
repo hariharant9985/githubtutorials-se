@@ -1,0 +1,130 @@
+{
+  "name": "gmail email trigger",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -144
+      ],
+      "id": "fb1e3881-b3e8-4552-a062-8e3512f60467",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1rKk38SYe5iJ4RtIoOPDC7Id-HYK_HewS74iFXjkZKjE/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1rKk38SYe5iJ4RtIoOPDC7Id-HYK_HewS74iFXjkZKjE/edit?gid=538804094#gid=538804094",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -368,
+        -144
+      ],
+      "id": "671eef3f-6d54-445e-b299-27c457f5c818",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zio3LscYZ3nooTL3",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all rows returned by Google Sheets\nconst items = $input.all();\n\n// Build a clean text/HTML list of all rows\nlet bodyLines = [];\n\nfor (const item of items) {\n  const row = item.json;\n  // Format every column dynamically (skip internal keys like row_number)\n  const details = Object.entries(row)\n    .filter(([key]) => key !== 'row_number')\n    .map(([key, value]) => `<strong>${key}:</strong> ${value}`)\n    .join('<br>');\n\n  bodyLines.push(`<p>${details}</p><hr>`);\n}\n\nreturn [\n  {\n    json: {\n      subject: `Google Sheet Update (${items.length} rows)`,\n      message: `<h3>Here is the data from your Google Sheet:</h3>${bodyLines.join('\\n')}`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -144
+      ],
+      "id": "8bf821cf-7140-43ca-95a0-0c5bfdf41bff",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "kiruthika.kirthika@gmail.com",
+        "subject": "=Subject: {{ $json.subject }}",
+        "message": "=Message: {{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        -144
+      ],
+      "id": "5be10b41-7904-4123-b0e7-57c3e772ba77",
+      "name": "Send a message",
+      "webhookId": "0078eed8-f8cf-4892-81ad-c692568d4a55",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7u9r4AVd5rdZE5Gk",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "36b16cf7-9190-4d5a-abef-506ccd7852eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "78f3633c459ca6f606fcc147e190eb3feac7c943d3787ece96a650ed198bae56"
+  },
+  "nodeGroups": [],
+  "id": "qmwbMZbTpMH8jEdc",
+  "tags": []
+}

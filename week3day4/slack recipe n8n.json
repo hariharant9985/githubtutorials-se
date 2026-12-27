@@ -1,0 +1,357 @@
+{
+  "name": "slack recipe n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0D0JB6NU2Y",
+          "mode": "list",
+          "cachedResultName": "n8n-integrations"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        -464
+      ],
+      "id": "d3c3523f-c4d7-42b5-b552-11861a53ab62",
+      "name": "Slack Trigger",
+      "webhookId": "c14add51-e7f2-49f7-a349-1562797d1228",
+      "credentials": {
+        "slackApi": {
+          "id": "KvkER6RZBRVzd4hL",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-no-bot-id",
+              "leftValue": "={{ $json.bot_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cond-no-subtype",
+              "leftValue": "={{ $json.subtype }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "529e4f48-b731-4d8e-a1ea-dbdfb3edd224",
+      "name": "Ignore Bot Messages",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1408,
+        -464
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "291be1dd-bfca-4be9-bda6-330de7051e73",
+              "name": "recipe",
+              "value": "={{ ($json.text || '').replace(/<@[A-Z0-9]+>/g, '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "609b83f8-a354-4ea9-a279-28694f922b15",
+              "name": "channel",
+              "value": "={{ $json.channel || $json.event?.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "9be52693-327f-41ac-9782-0f06dbaf7150",
+              "name": "thread_ts",
+              "value": "={{ $json.thread_ts || $json.event?.thread_ts || $json.ts || $json.event_ts }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1184,
+        -464
+      ],
+      "id": "8bab05ae-decc-40f3-ba3e-fff7eb360618",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eb64013e-baa7-4126-81cc-d0dfcc3ac3bd",
+              "leftValue": "={{ $json.recipe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -976,
+        -464
+      ],
+      "id": "518b2142-7777-40cf-89a2-23e7b92dc021",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.channel }}",
+          "mode": "id"
+        },
+        "text": "Please share a recipe name (for example, \"Paneer Butter Masala\") so I can list the ingredients.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        -704,
+        -560
+      ],
+      "id": "d011c914-0340-42fd-bf41-969718efb50d",
+      "name": "Send a message1",
+      "webhookId": "83cc6af8-2178-4fa4-ade5-1542c7cce974",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "nnAupbIquAR09U0L",
+          "name": "Slack account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=List all the products and ingredients needed to make {{ $('Edit Fields').item.json.recipe }}.\nReturn a clear bulleted list with approximate quantities.\nKeep it short and practical. If the recipe name is unclear or not a real dish, reply ONLY with:\nUNCLEAR: Could you rephrase the recipe name or share a specific dish?"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -704,
+        -336
+      ],
+      "id": "f906a231-db1a-407e-9814-2c1f189245fe",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -704,
+        -112
+      ],
+      "id": "49cd9786-04b5-4ffd-9176-75a9951b8b9d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ojBGl8iC9mobyoxm",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const setData = $('Edit Fields').first().json;\nconst rawText = ($input.first().json.text || $input.first().json.output || '').trim();\n\nlet replyText;\nif (!rawText || rawText.startsWith('UNCLEAR:')) {\n  replyText = `I couldn't clearly recognize \"${setData.recipe || 'that'}\". Please rephrase the recipe name and try again.`;\n} else {\n  const formatted = rawText\n    .replace(/\\*\\*(.*?)\\*\\*/g, '*$1*')\n    .replace(/^\\s*-\\s+/gm, '• ');\n  replyText = `To make *${setData.recipe}* you'll need:\\n${formatted}`;\n}\n\nreturn [\n  {\n    json: {\n      channel: setData.channel,\n      thread_ts: setData.thread_ts,\n      message: replyText,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        -336
+      ],
+      "id": "66d39804-4332-468b-8cdc-32e5991127e1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.channel }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        -192,
+        -336
+      ],
+      "id": "adeee1c4-627f-4139-9df4-8e3cf66a8593",
+      "name": "Send a message2",
+      "webhookId": "575b13ca-4d01-4ed6-893f-59b158cbf106",
+      "credentials": {
+        "slackApi": {
+          "id": "KvkER6RZBRVzd4hL",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ignore Bot Messages": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "Ignore Bot Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "83f791a8-0392-428b-97d5-880a6b4a7a5e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "78f3633c459ca6f606fcc147e190eb3feac7c943d3787ece96a650ed198bae56"
+  },
+  "nodeGroups": [],
+  "id": "9qb2ypFpyZawHxwF",
+  "tags": []
+}

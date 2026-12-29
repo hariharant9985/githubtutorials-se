@@ -1,0 +1,11 @@
+streamlit
+requests
+beautifulsoup4
+markdownify
+langchain-core
+langchain-text-splitters
+langchain-chroma
+langchain-openai
+chromadb
+networkx
+python-dotenv

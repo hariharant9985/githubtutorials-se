@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "Paddy_Scheme",
+      "type": "Scheme",
+      "label": "Paddy Scheme"
+    },
+    {
+      "id": "Subsidy_1",
+      "type": "Subsidy",
+      "label": "Subsidy for Paddy Cultivation"
+    },
+    {
+      "id": "Eligibility_1",
+      "type": "Eligibility",
+      "label": "Eligibility Criteria for Subsidy"
+    },
+    {
+      "id": "Officer_1",
+      "type": "Officer",
+      "label": "Agricultural Officer"
+    },
+    {
+      "id": "Level_1",
+      "type": "Level",
+      "label": "State Level"
+    },
+    {
+      "id": "Level_2",
+      "type": "Level",
+      "label": "District Level"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Paddy_Scheme",
+      "target": "Subsidy_1",
+      "relation": "provides"
+    },
+    {
+      "source": "Subsidy_1",
+      "target": "Eligibility_1",
+      "relation": "requires"
+    },
+    {
+      "source": "Eligibility_1",
+      "target": "Officer_1",
+      "relation": "verified by"
+    },
+    {
+      "source": "Paddy_Scheme",
+      "target": "Level_1",
+      "relation": "implemented at"
+    },
+    {
+      "source": "Paddy_Scheme",
+      "target": "Level_2",
+      "relation": "implemented at"
+    }
+  ]
+}

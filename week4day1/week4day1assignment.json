@@ -1,0 +1,220 @@
+{
+  "name": "week4day1assignment",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        -144
+      ],
+      "id": "c4ab3605-97f4-46a0-856f-6ae1df40e4a6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 2,
+        "filters": {
+          "readStatus": "unread"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        -144
+      ],
+      "id": "6a837922-c9fd-4d70-9635-217adb66a17f",
+      "name": "Get many messages",
+      "webhookId": "bd80f171-a450-45a4-9a2f-a5f9620581ea",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7u9r4AVd5rdZE5Gk",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write ONE line (20 words maximum) describing this email.\nNo greeting, no heading, no extra text.\n\nFrom: {{ $json.from }} Subject: {{ $json.subject }}\nPreview: {{ $json.snippet }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -128,
+        -144
+      ],
+      "id": "9b9e5b6e-32f9-4657-a7a8-51dbcc826222",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "responseFormat": "text",
+          "maxRetries": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "ddffc454-35d8-4915-8c07-306feee9361c",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ojBGl8iC9mobyoxm",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Get many messages').item.json.id }}",
+        "contextWindowLength": 1
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        96
+      ],
+      "id": "b879d5a1-558a-4df5-8521-bcc458df1230",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "hariharan.gautham@gmail.com",
+        "subject": "=Summarize the Gmail Unread Emails.",
+        "emailType": "text",
+        "message": "={{ $json['Output : '][0].output }}{{ $json['Output : '][1].output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "79d856b0-63fb-4502-908b-a547b181e522",
+      "name": "Send a message",
+      "webhookId": "34fb39ad-9480-46c4-84c3-130af563df13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7u9r4AVd5rdZE5Gk",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "=Output : {{ $json.output.join('\\n') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -144
+      ],
+      "id": "40439cf9-5735-44aa-a1e5-9fc8076fb8a6",
+      "name": "Aggregate"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6318f481-1343-44db-93ff-64927f87d75d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "78f3633c459ca6f606fcc147e190eb3feac7c943d3787ece96a650ed198bae56"
+  },
+  "nodeGroups": [],
+  "id": "uhNonfen9GAhWRRw",
+  "tags": []
+}
